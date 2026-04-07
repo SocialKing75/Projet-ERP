@@ -1,0 +1,13 @@
+{
+    "name": "kizeo-pipeline",
+    "version": "1.0.0",
+    "scripts": {
+        "dev": "npm run dev --prefix frontend",
+        "server": "./venv/bin/python server.py",
+        "start": "concurrently \"npm run dev\" \"npm run server\"",
+        "install-all": "npm install --prefix frontend && pip install -r requirements.txt"
+    },
+    "devDependencies": {
+        "concurrently": "^8.2.2"
+    }
+}

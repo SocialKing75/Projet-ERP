@@ -1,0 +1,63 @@
+version: '3.9'
+
+services:
+  # Backend API
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: chef-erp-api
+    ports:
+      - "8080:8080"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8080
+      DEBUG: "false"
+      DATABASE_URL: sqlite:///./chef_erp.db
+      # Intégrations (à configurer)
+      MONDAY_API_TOKEN: ${MONDAY_API_TOKEN}
+      MONDAY_BOARD_ID: ${MONDAY_BOARD_ID}
+      KIZEO_TOKEN: ${KIZEO_TOKEN}
+      KIZEO_FORM_ID: ${KIZEO_FORM_ID}
+      YOUSIGN_API_KEY: ${YOUSIGN_API_KEY}
+      DROPBOX_REFRESH_TOKEN: ${DROPBOX_REFRESH_TOKEN}
+      QRCODE_BASE_URL: ${QRCODE_BASE_URL}
+      QRCODE_ADMIN_TOKEN: ${QRCODE_ADMIN_TOKEN}
+      SECRET_KEY: ${SECRET_KEY}
+    volumes:
+      - ./backend:/app/backend
+      - ./chef_erp.db:/app/chef_erp.db
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # Optional: PostgreSQL (for future use)
+  # postgres:
+  #   image: postgres:15-alpine
+  #   container_name: chef-erp-postgres
+  #   environment:
+  #     POSTGRES_DB: chef_erp
+  #     POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   ports:
+  #     - "5432:5432"
+
+  # Optional: Redis Cache (for future use)
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: chef-erp-redis
+  #   ports:
+  #     - "6379:6379"
+
+volumes:
+  # postgres_data:
+  #   driver: local
+
+networks:
+  default:
+    name: chef-erp-network

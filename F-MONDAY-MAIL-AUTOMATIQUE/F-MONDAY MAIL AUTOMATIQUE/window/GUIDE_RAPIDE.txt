@@ -1,0 +1,62 @@
+================================================================
+   MONDAY EMAIL AUTOMATION - GUIDE RAPIDE
+   Parasitis
+================================================================
+
+INSTALLATION (une seule fois)
+-----------------------------
+1. Installer Node.js : https://nodejs.org (version LTS)
+2. Telecharger ngrok : https://ngrok.com/download
+3. Extraire ngrok.exe dans ce dossier
+4. Double-cliquer sur INSTALLER.bat
+
+
+UTILISATION QUOTIDIENNE
+-----------------------
+1. Double-cliquer sur DEMARRER.bat
+2. Attendre que ngrok affiche une URL comme :
+   Forwarding  https://abc123.ngrok.io -> http://localhost:3000
+3. Copier cette URL (https://abc123.ngrok.io)
+4. Dans Monday.com, configurer le webhook avec : URL/webhook
+   Exemple : https://abc123.ngrok.io/webhook
+
+
+CONFIGURATION MONDAY.COM
+------------------------
+1. Ouvrir votre tableau Monday
+2. Cliquer sur "Automatisations" (icone eclair)
+3. Creer 2 automatisations :
+
+   Automation 1 :
+   QUAND Status change en "NRP"
+   ALORS envoyer webhook vers https://VOTRE-URL-NGROK/webhook
+
+   Automation 2 :
+   QUAND Status change en "RDV"
+   ALORS envoyer webhook vers https://VOTRE-URL-NGROK/webhook
+
+
+COLONNES MONDAY REQUISES
+------------------------
+- TYPE DE CONTROLE : Type d'inspection
+- DATE Inspection  : Date du RDV
+- heure RDV        : Heure du RDV
+- Mail             : Email du destinataire
+- Status           : NRP ou RDV
+- Adresse          : Lieu de l'inspection
+
+
+FICHIERS
+--------
+- DEMARRER.bat   : Lance le serveur + ngrok
+- ARRETER.bat    : Arrete tout
+- INSTALLER.bat  : Installe les dependances
+- .env           : Configuration (email, mot de passe)
+
+
+SUPPORT
+-------
+En cas de probleme, verifier :
+1. Node.js est installe (node --version dans cmd)
+2. ngrok.exe est dans le dossier
+3. Le fichier .env est configure correctement
