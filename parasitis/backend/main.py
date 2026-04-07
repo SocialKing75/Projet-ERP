@@ -1,5 +1,5 @@
 """
-Chef d'Orchestre ERP v3
+Parasitis - ERP v3
 Main FastAPI application
 """
 
@@ -21,14 +21,14 @@ logger = get_logger("chef.main")
 async def lifespan(app: FastAPI):
     """Application startup and shutdown events"""
     # Startup
-    logger.info(f"🚀 Démarrage {settings.APP_NAME} v{settings.APP_VERSION}")
+    logger.info(f"Demarrage {settings.APP_NAME} v{settings.APP_VERSION}")
     logger.info(f"   Mode: {'DEBUG' if settings.DEBUG else 'PRODUCTION'}")
     logger.info(f"   Database: {settings.DATABASE_URL}")
     
     yield
     
     # Shutdown
-    logger.info("🛑 Arrêt de l'application")
+    logger.info("Arret de l'application")
 
 
 # ── Create app ──
@@ -89,11 +89,13 @@ from backend.modules.auth.router import router as auth_router
 from backend.modules.workflows.router import router as workflows_router
 from backend.modules.dashboard.router import router as dashboard_router
 from backend.modules.settings.router import router as settings_router
+from backend.modules.webhooks.router import router as webhooks_router
 
 app.include_router(auth_router)
 app.include_router(workflows_router)
 app.include_router(dashboard_router)
 app.include_router(settings_router)
+app.include_router(webhooks_router)
 
 
 if __name__ == "__main__":

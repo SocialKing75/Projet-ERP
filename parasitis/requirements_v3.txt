@@ -22,6 +22,9 @@ python-jose[cryptography]==3.3.0
 passlib[bcrypt]==1.7.4
 PyJWT==2.8.0
 
+# Dropbox SDK
+dropbox==11.36.2
+
 # Testing (Phase 1)
 pytest==7.4.3
 pytest-asyncio==0.21.1

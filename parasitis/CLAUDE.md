@@ -1,4 +1,4 @@
-# Chef d'Orchestre - Contexte Projet
+# d'Orchestre - Contexte Projet
 
 > Ce fichier fournit le contexte complet du projet. Lis-le en priorite pour eviter de parser tous les fichiers source.
 
@@ -24,7 +24,7 @@ Orchestrateur Python automatisant la generation de documents PDF signes electron
     ├── monday_client.py   # API GraphQL Monday.com
     ├── kizeo_client.py    # API REST Kizeo Forms
     ├── qrcode_client.py   # Service QR dynamiques (Vercel)
-    ├── yousign_client.py  # API YouSign (cachet electronique)
+    ├── Certignaaa_client.py  # APICertignan (cachet electronique)
     ├── fidealis_client.py # Scraping Fidealis (legacy)
     ├── fidealis_local_client.py  # API locale Node.js Fidealis
     └── dropbox_client.py  # SDK Dropbox
@@ -47,7 +47,7 @@ Orchestrateur Python automatisant la generation de documents PDF signes electron
 3. export_kizeo_pdf      → Exporte le PDF depuis les donnees Kizeo
 4. generate_qrcodes      → Cree 2 QR codes dynamiques + les insere dans le PDF
 4b.insert_fidealis_url   → Recupere URL Fidealis + insere lien hypertexte dans PDF
-5. yousign_seal          → Appose un cachet electronique YouSign (polling async)
+5. Certigna_seal          → Appose un cachet electronique Certigna (polling async)
 6. upload_signed_pdf     → Upload sur Dropbox + Monday
 7. update_qrcodes        → Met a jour les QR codes avec URLs finales
 8. notify                → Email de confirmation a l'equipe
@@ -56,7 +56,7 @@ Orchestrateur Python automatisant la generation de documents PDF signes electron
 ### Gestion des erreurs
 - Etapes 1-7 : **bloquantes** (echec = arret + email d'alerte)
 - Etape 8 (notify) : non-bloquante (warning si echec)
-- YouSign : polling avec backoff exponentiel (5s → 60s, max 30 tentatives)
+- Certigna : polling avec backoff exponentiel (5s → 60s, max 30 tentatives)
 
 ## Services externes integres
 
@@ -65,7 +65,7 @@ Orchestrateur Python automatisant la generation de documents PDF signes electron
 | **Monday.com** | Source des items, stockage fichiers | GraphQL API |
 | **Kizeo Forms** | Formulaires terrain, export PDF | REST API |
 | **QR Code (Vercel)** | QR dynamiques modifiables | HTTP async |
-| **YouSign** | Cachet electronique legale | REST API |
+| **Certigna** | Cachet electronique legale | REST API |
 | **Fidealis** | Verification dossiers (via API locale Node.js) | HTTP local |
 | **Dropbox** | Stockage PDF signes | SDK Python |
 
@@ -94,7 +94,7 @@ MONDAY_API_TOKEN, MONDAY_BOARD_ID
 KIZEO_TOKEN, KIZEO_FORM_ID, KIZEO_EXPORT_NAME
 KIZEO_GUARD_FIELD (defaut: "choix") → champ VRAI/FAUX garde-fou
 QRCODE_BASE_URL, QRCODE_ADMIN_TOKEN
-YOUSIGN_API_KEY, YOUSIGN_ENV (sandbox|production)
+Certigna_API_KEY, Certigna_ENV (sandbox|production)
 DROPBOX_APP_KEY, DROPBOX_APP_SECRET, DROPBOX_REFRESH_TOKEN
 FIDEALIS_LOCAL_API_URL (default: http://localhost:3001)
 SMTP_USER, SMTP_PASSWORD, NOTIFY_RECIPIENTS

@@ -1,12 +1,12 @@
 """
-Custom exceptions for Chef d'Orchestre ERP
+Custom exceptions for Parasitis ERP
 """
 
 from fastapi import HTTPException, status
 
 
 class ChefException(Exception):
-    """Base exception for Chef d'Orchestre"""
+    """Base exception for Parasitis"""
     pass
 
 

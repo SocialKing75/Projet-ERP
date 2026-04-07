@@ -10,6 +10,11 @@ from ..workflows.service import workflow_service
 
 logger = get_logger("chef.dashboard.service")
 
+# Status constants
+_STATUS_RUNNING = "running"
+_STATUS_DONE = "done"
+_STATUS_FAILED = "failed"
+
 
 class DashboardService:
     """Service for dashboard statistics"""
@@ -21,9 +26,9 @@ class DashboardService:
         
         stats = {
             "total_workflows": total,
-            "running_workflows": sum(1 for w in workflows if w.get("status") == "running"),
-            "completed_workflows": sum(1 for w in workflows if w.get("status") == "done"),
-            "failed_workflows": sum(1 for w in workflows if w.get("status") == "failed"),
+            "running_workflows": sum(1 for w in workflows if w.get("status") == _STATUS_RUNNING),
+            "completed_workflows": sum(1 for w in workflows if w.get("status") == _STATUS_DONE),
+            "failed_workflows": sum(1 for w in workflows if w.get("status") == _STATUS_FAILED),
             "success_rate": 0.0,
             "avg_duration_minutes": 0.0,
             "last_updated": datetime.now(),

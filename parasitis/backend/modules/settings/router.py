@@ -47,7 +47,7 @@ async def launch_project(project_key: str):
 @router.post("/test/{service_name}", response_model=ServiceTestResponse)
 async def test_service(service_name: str):
     """Tester une service externe"""
-    valid_services = ["monday", "kizeo", "yousign", "dropbox", "qrcode", "fidealis"]
+    valid_services = ["monday", "kizeo", "Certigna", "dropbox", "qrcode", "fidealis"]
     
     if service_name not in valid_services:
         raise HTTPException(

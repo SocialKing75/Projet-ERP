@@ -1,5 +1,5 @@
 """
-Chef d'Orchestre - ERP v3
+Parasitis - ERP v3
 Backend FastAPI
 """
 

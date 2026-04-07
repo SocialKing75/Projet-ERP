@@ -10,6 +10,10 @@ from .schema import WorkflowResponse, WorkflowStatus
 
 logger = get_logger("chef.workflows.service")
 
+_PENDING = "pending"
+_RUNNING = "running"
+_DONE = "done"
+
 
 class WorkflowService:
     """Service for workflow management"""
@@ -30,14 +34,15 @@ class WorkflowService:
             "board_id": board_id,
             "status": WorkflowStatus.RUNNING,
             "steps": {
-                "fetch_monday_item": {"status": "pending"},
-                "open_kizeo": {"status": "pending"},
-                "export_kizeo_pdf": {"status": "pending"},
-                "generate_qrcodes": {"status": "pending"},
-                "yousign_seal": {"status": "pending"},
-                "upload_signed_pdf": {"status": "pending"},
-                "update_qrcodes": {"status": "pending"},
-                "notify": {"status": "pending"},
+                "fetch_monday_item": {"status": _PENDING},
+                "open_kizeo": {"status": _PENDING},
+                "export_kizeo_pdf": {"status": _PENDING},
+                "generate_qrcodes": {"status": _PENDING},
+                "insert_fidealis_url": {"status": _PENDING},
+                "certigna_seal": {"status": _PENDING},
+                "upload_signed_pdf": {"status": _PENDING},
+                "update_qrcodes": {"status": _PENDING},
+                "notify": {"status": _PENDING},
             },
             "started_at": datetime.now(),
             "completed_at": None,
@@ -45,7 +50,7 @@ class WorkflowService:
         }
         
         cls._workflows[item_id] = workflow
-        logger.info(f"✓ Workflow créé: {item_id}")
+        logger.info(f"[OK] Workflow créé: {item_id}")
         return workflow
     
     @classmethod
@@ -90,13 +95,13 @@ class WorkflowService:
         
         workflow["steps"][step_name]["status"] = status
         
-        if status == "done":
+        if status == _DONE:
             workflow["steps"][step_name]["completed_at"] = datetime.now()
         
         if error:
             workflow["steps"][step_name]["error"] = error
         
-        logger.info(f"✓ Step {step_name} -> {status}: {item_id}")
+        logger.info(f"[OK] Step {step_name} -> {status}: {item_id}")
         return workflow
     
     @classmethod
@@ -104,7 +109,7 @@ class WorkflowService:
         """Delete a workflow"""
         if item_id in cls._workflows:
             del cls._workflows[item_id]
-            logger.info(f"✓ Workflow supprimé: {item_id}")
+            logger.info(f"[OK] Workflow supprimé: {item_id}")
             return True
         return False
     
@@ -117,14 +122,14 @@ class WorkflowService:
         
         # Reset all steps
         for step in workflow["steps"]:
-            workflow["steps"][step]["status"] = "pending"
+            workflow["steps"][step]["status"] = _PENDING
         
         workflow["status"] = WorkflowStatus.RUNNING
         workflow["started_at"] = datetime.now()
         workflow["completed_at"] = None
         workflow["error"] = None
         
-        logger.info(f"✓ Workflow relancé: {item_id}")
+        logger.info(f"[OK] Workflow relancé: {item_id}")
         return workflow
 
 

@@ -12,6 +12,18 @@ from backend.common import get_logger
 
 logger = get_logger("chef.settings.service")
 
+# Status constants
+_STATUS_UNKNOWN = "unknown"
+_STATUS_CONFIGURED = "configured"
+_STATUS_UNCONFIGURED = "unconfigured"
+_STATUS_OK = "ok"
+_STATUS_ERROR = "error"
+
+# Key constants
+_KEY_STATUS = "status"
+_KEY_MESSAGE = "message"
+_KEY_NOT_SET = " not set"
+
 
 class SettingsService:
     """Service for application settings"""
@@ -73,45 +85,38 @@ class SettingsService:
     def get_services_status(cls) -> Dict[str, Any]:
         """Check status of all external services"""
         services = {
-            "monday": {"name": "Monday.com", "status": "unknown", "message": None},
-            "kizeo": {"name": "Kizeo Forms", "status": "unknown", "message": None},
-            "yousign": {"name": "YouSign", "status": "unknown", "message": None},
-            "dropbox": {"name": "Dropbox", "status": "unknown", "message": None},
-            "qrcode": {"name": "QR Code Service", "status": "unknown", "message": None},
-            "fidealis": {"name": "Fidealis API", "status": "unknown", "message": None},
+            "monday": {"name": "Monday.com", _KEY_STATUS: _STATUS_UNKNOWN, _KEY_MESSAGE: None},
+            "kizeo": {"name": "Kizeo Forms", _KEY_STATUS: _STATUS_UNKNOWN, _KEY_MESSAGE: None},
+            "dropbox": {"name": "Dropbox", _KEY_STATUS: _STATUS_UNKNOWN, _KEY_MESSAGE: None},
+            "qrcode": {"name": "QR Code Service", _KEY_STATUS: _STATUS_UNKNOWN, _KEY_MESSAGE: None},
+            "fidealis": {"name": "Fidealis API", _KEY_STATUS: _STATUS_UNKNOWN, _KEY_MESSAGE: None},
         }
         
         # Check if API tokens are configured
         if settings.MONDAY_API_TOKEN:
-            services["monday"]["status"] = "configured"
+            services["monday"][_KEY_STATUS] = _STATUS_CONFIGURED
         else:
-            services["monday"]["status"] = "unconfigured"
-            services["monday"]["message"] = "MONDAY_API_TOKEN not set"
-        
+            services["monday"][_KEY_STATUS] = _STATUS_UNCONFIGURED
+            services["monday"][_KEY_MESSAGE] = f"MONDAY_API_TOKEN{_KEY_NOT_SET}"
+
         if settings.KIZEO_TOKEN:
-            services["kizeo"]["status"] = "configured"
+            services["kizeo"][_KEY_STATUS] = _STATUS_CONFIGURED
         else:
-            services["kizeo"]["status"] = "unconfigured"
-            services["kizeo"]["message"] = "KIZEO_TOKEN not set"
-        
-        if settings.YOUSIGN_API_KEY:
-            services["yousign"]["status"] = "configured"
-        else:
-            services["yousign"]["status"] = "unconfigured"
-            services["yousign"]["message"] = "YOUSIGN_API_KEY not set"
-        
+            services["kizeo"][_KEY_STATUS] = _STATUS_UNCONFIGURED
+            services["kizeo"][_KEY_MESSAGE] = f"KIZEO_TOKEN{_KEY_NOT_SET}"
+
         if settings.DROPBOX_REFRESH_TOKEN:
-            services["dropbox"]["status"] = "configured"
+            services["dropbox"][_KEY_STATUS] = _STATUS_CONFIGURED
         else:
-            services["dropbox"]["status"] = "unconfigured"
-            services["dropbox"]["message"] = "DROPBOX_REFRESH_TOKEN not set"
-        
+            services["dropbox"][_KEY_STATUS] = _STATUS_UNCONFIGURED
+            services["dropbox"][_KEY_MESSAGE] = f"DROPBOX_REFRESH_TOKEN{_KEY_NOT_SET}"
+
         if settings.QRCODE_BASE_URL:
-            services["qrcode"]["status"] = "configured"
+            services["qrcode"][_KEY_STATUS] = _STATUS_CONFIGURED
         else:
-            services["qrcode"]["status"] = "unconfigured"
-            services["qrcode"]["message"] = "QRCODE_BASE_URL not set"
-        
+            services["qrcode"][_KEY_STATUS] = _STATUS_UNCONFIGURED
+            services["qrcode"][_KEY_MESSAGE] = f"QRCODE_BASE_URL{_KEY_NOT_SET}"
+
         return services
 
     @classmethod
@@ -265,7 +270,7 @@ class SettingsService:
         service_tests = {
             "monday": lambda: cls._test_monday(),
             "kizeo": lambda: cls._test_kizeo(),
-            "yousign": lambda: cls._test_yousign(),
+            "Certigna": lambda: cls._test_Certigna(),
             "dropbox": lambda: cls._test_dropbox(),
             "qrcode": lambda: cls._test_qrcode(),
             "fidealis": lambda: cls._test_fidealis(),
@@ -275,12 +280,12 @@ class SettingsService:
         if test_fn:
             result = test_fn()
         else:
-            result = {"status": "error", "message": f"Unknown service: {service_name}"}
-        
+            result = {_KEY_STATUS: _STATUS_ERROR, _KEY_MESSAGE: f"Unknown service: {service_name}"}
+
         return {
             "service_name": service_name,
-            "status": result.get("status", "unknown"),
-            "message": result.get("message", "Test completed"),
+            _KEY_STATUS: result.get(_KEY_STATUS, _STATUS_UNKNOWN),
+            _KEY_MESSAGE: result.get(_KEY_MESSAGE, "Test completed"),
             "timestamp": datetime.now().isoformat(),
         }
     
@@ -288,43 +293,43 @@ class SettingsService:
     def _test_monday() -> Dict[str, str]:
         """Test Monday.com API"""
         if settings.MONDAY_API_TOKEN:
-            return {"status": "ok", "message": "Monday.com configured"}
-        return {"status": "error", "message": "Monday.com not configured"}
-    
+            return {_KEY_STATUS: _STATUS_OK, _KEY_MESSAGE: "Monday.com configured"}
+        return {_KEY_STATUS: _STATUS_ERROR, _KEY_MESSAGE: "Monday.com not configured"}
+
     @staticmethod
     def _test_kizeo() -> Dict[str, str]:
         """Test Kizeo Forms API"""
         if settings.KIZEO_TOKEN:
-            return {"status": "ok", "message": "Kizeo Forms configured"}
-        return {"status": "error", "message": "Kizeo Forms not configured"}
-    
+            return {_KEY_STATUS: _STATUS_OK, _KEY_MESSAGE: "Kizeo Forms configured"}
+        return {_KEY_STATUS: _STATUS_ERROR, _KEY_MESSAGE: "Kizeo Forms not configured"}
+
     @staticmethod
-    def _test_yousign() -> Dict[str, str]:
-        """Test YouSign API"""
-        if settings.YOUSIGN_API_KEY:
-            return {"status": "ok", "message": "YouSign configured"}
-        return {"status": "error", "message": "YouSign not configured"}
-    
+    def _test_Certigna() -> Dict[str, str]:
+        """Test Certigna API"""
+        if settings.CERTIGNA_USERNAME and settings.CERTIGNA_PASSWORD:
+            return {_KEY_STATUS: _STATUS_OK, _KEY_MESSAGE: "Certigna configured"}
+        return {_KEY_STATUS: _STATUS_ERROR, _KEY_MESSAGE: "Certigna not configured"}
+
     @staticmethod
     def _test_dropbox() -> Dict[str, str]:
         """Test Dropbox API"""
         if settings.DROPBOX_REFRESH_TOKEN:
-            return {"status": "ok", "message": "Dropbox configured"}
-        return {"status": "error", "message": "Dropbox not configured"}
-    
+            return {_KEY_STATUS: _STATUS_OK, _KEY_MESSAGE: "Dropbox configured"}
+        return {_KEY_STATUS: _STATUS_ERROR, _KEY_MESSAGE: "Dropbox not configured"}
+
     @staticmethod
     def _test_qrcode() -> Dict[str, str]:
         """Test QR Code Service"""
         if settings.QRCODE_BASE_URL:
-            return {"status": "ok", "message": "QR Code Service configured"}
-        return {"status": "error", "message": "QR Code Service not configured"}
-    
+            return {_KEY_STATUS: _STATUS_OK, _KEY_MESSAGE: "QR Code Service configured"}
+        return {_KEY_STATUS: _STATUS_ERROR, _KEY_MESSAGE: "QR Code Service not configured"}
+
     @staticmethod
     def _test_fidealis() -> Dict[str, str]:
         """Test Fidealis API"""
         if settings.FIDEALIS_LOCAL_API_URL:
-            return {"status": "ok", "message": "Fidealis API configured"}
-        return {"status": "error", "message": "Fidealis API not configured"}
+            return {_KEY_STATUS: _STATUS_OK, _KEY_MESSAGE: "Fidealis API configured"}
+        return {_KEY_STATUS: _STATUS_ERROR, _KEY_MESSAGE: "Fidealis API not configured"}
 
 
 settings_service = SettingsService()

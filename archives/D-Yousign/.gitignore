@@ -1,6 +1,0 @@
-.env
-state.json
-__pycache__/
-*.pyc
-tmp/
-daemon.log

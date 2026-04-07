@@ -50,24 +50,28 @@ class Settings(BaseSettings):
     KIZEO_GUARD_FIELD: str = os.getenv("KIZEO_GUARD_FIELD", "choix")
     KIZEO_API_URL: str = "https://api.kizeoforms.com/v2"
     
-    # ── YouSign Integration ──
-    YOUSIGN_API_KEY: str = os.getenv("YOUSIGN_API_KEY", "")
-    YOUSIGN_ENV: str = os.getenv("YOUSIGN_ENV", "sandbox")
-    YOUSIGN_API_URL: str = os.getenv(
-        "YOUSIGN_API_URL",
-        "https://api.yousign.com" if os.getenv("YOUSIGN_ENV") == "production"
-        else "https://staging-api.yousign.com"
-    )
+    # ── Certigna Integration ──
+    CERTIGNA_URL: str = "https://timestamp.dhimyotis.com/api/v1/"
+    CERTIGNA_USERNAME: str = os.getenv("CERTIGNA_USERNAME", "")
+    CERTIGNA_PASSWORD: str = os.getenv("CERTIGNA_PASSWORD", "")
     
     # ── Dropbox Integration ──
     DROPBOX_APP_KEY: str = os.getenv("DROPBOX_APP_KEY", "")
     DROPBOX_APP_SECRET: str = os.getenv("DROPBOX_APP_SECRET", "")
     DROPBOX_REFRESH_TOKEN: str = os.getenv("DROPBOX_REFRESH_TOKEN", "")
+    DROPBOX_UPLOAD_FOLDER: str = os.getenv("DROPBOX_UPLOAD_FOLDER", "/Orchestrateur")
     
     # ── QR Code Service ──
     QRCODE_BASE_URL: str = os.getenv("QRCODE_BASE_URL", "")
     QRCODE_ADMIN_TOKEN: str = os.getenv("QRCODE_ADMIN_TOKEN", "")
     
+    # ── Monday columns ──
+    MONDAY_FILES_COLUMN_ID: str = os.getenv("MONDAY_FILES_COLUMN_ID", "files")
+    MONDAY_STATUS_COLUMN_ID: str = os.getenv("MONDAY_STATUS_COLUMN_ID", "")
+
+    # ── Kizeo workflow ──
+    KIZEO_REF_FIELD_ID: str = os.getenv("KIZEO_REF_FIELD_ID", "reference_interne")
+
     # ── Fidealis Integration ──
     FIDEALIS_LOCAL_API_URL: str = os.getenv(
         "FIDEALIS_LOCAL_API_URL",
@@ -77,6 +81,9 @@ class Settings(BaseSettings):
         "FIDEALIS_LOCAL_PATH",
         "/home/name/Musique/C - API fidealis"
     )
+    FIDEALIS_API_URL: str = os.getenv("FIDEALIS_API_URL", "")
+    FIDEALIS_LOGIN: str = os.getenv("FIDEALIS_LOGIN", "")
+    FIDEALIS_PASSWORD: str = os.getenv("FIDEALIS_PASSWORD", "")
 
     # ── External Projects ──
     I_EXPORT_PATH: str = os.getenv(

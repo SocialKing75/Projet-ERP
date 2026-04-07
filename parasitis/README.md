@@ -1,4 +1,4 @@
-# Chef d'Orchestre ERP v3.0.0
+# Parasitis ERP v3.0.0
 
 Orchestrateur léger pour workflows d'interventions terrain.
 
@@ -42,4 +42,4 @@ npm run dev
 See `.env` for environment variables.
 
 ## 📄 License
-Proprietary - Chef d'Orchestre Team
+Proprietary - Parasitis Team
